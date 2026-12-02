@@ -299,6 +299,15 @@ internal sealed class Transport : ITransport
         if (_options.Ephemeral) args.Add("--ephemeral");
 
         AddFlag(args, _options.Bare, "--bare");
+        AddFlag(args, _options.NoDaemon, "--no-daemon");
+        AddValue(args, "--sync-settings", _options.SyncSettings?.ToString().ToLowerInvariant());
+        AddValue(args, "--search-engine", _options.SearchEngine);
+        AddValue(args, "--max-requests", _options.MaxRequests);
+        AddValue(args, "--max-duration", _options.MaxDurationSeconds);
+        AddValue(args, "--profile", _options.Profile);
+        foreach (var item in _options.SettingOverrides) AddValue(args, "--set", item);
+        foreach (var item in _options.AllowedTools) AddValue(args, "--allowed-tools", item);
+        foreach (var item in _options.DisallowedTools) AddValue(args, "--disallowed-tools", item);
         AddFlag(args, _options.IdleLogout == false, "--no-idle-logout");
         AddFlag(args, _options.Unrestricted, "--unrestricted");
         AddFlag(args, _options.AutoMode, "--auto-mode");

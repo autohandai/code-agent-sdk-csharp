@@ -16,6 +16,15 @@ public record AutohandOptions
     public bool AutoSkill { get; init; }
     public bool AutoCommit { get; init; }
     public bool Bare { get; init; }
+    public bool NoDaemon { get; init; }
+    public bool? SyncSettings { get; init; }
+    public string? SearchEngine { get; init; }
+    public int? MaxRequests { get; init; }
+    public int? MaxDurationSeconds { get; init; }
+    public string? Profile { get; init; }
+    public IReadOnlyList<string> SettingOverrides { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<string> AllowedTools { get; init; } = Array.Empty<string>();
+    public IReadOnlyList<string> DisallowedTools { get; init; } = Array.Empty<string>();
     public bool? IdleLogout { get; init; }
     public bool? ContextCompact { get; init; }
     public bool? AgentsMdEnable { get; init; }

@@ -12,6 +12,15 @@ public sealed class RuntimeSettingsTests
         Assert.Contains("--auto-commit", args);
         Assert.DoesNotContain("-c", args);
     }
+    [Fact]
+    public void ForwardsRunControlsAsSeparateArguments()
+    {
+        var options = new AutohandOptions {
+            NoDaemon = true, SyncSettings = false, SearchEngine = "brave", MaxRequests = 4, MaxDurationSeconds = 60,
+            Profile = "review", SettingOverrides = ["ui.theme=aurora"], AllowedTools = ["read_file", "run_command(git:*)"], DisallowedTools = ["delete_path"]
+        };
+        Assert.Equal(new[] {"--mode", "rpc", "--no-daemon", "--sync-settings", "false", "--search-engine", "brave", "--max-requests", "4", "--max-duration", "60", "--profile", "review", "--set", "ui.theme=aurora", "--allowed-tools", "read_file", "--allowed-tools", "run_command(git:*)", "--disallowed-tools", "delete_path"}, new Transport(options).BuildArguments());
+    }
     [Theory]
     [InlineData("anthropic", "apiKey", "baseUrl", null, null)]
     [InlineData("openai", "apiKey", "baseUrl", "authMode", "api-key")]

@@ -253,6 +253,15 @@ public enum LearnProgressStatus
 public sealed record LearnProgressEvent(LearnProgressStatus Status, JsonElement Raw)
     : SdkEvent("learn_progress", Raw);
 
+public sealed record UpdateAvailableEvent(string CurrentVersion, string LatestVersion, string Channel,
+    string UpdateCommand, string? ReleaseUrl, JsonElement Raw) : SdkEvent("update_available", Raw);
+
+public sealed record SkillAttachmentEvent(JsonElement Receipt, JsonElement Raw)
+    : SdkEvent("skill_attachment", Raw);
+
+public sealed record ProgramStatusEvent(string State, JsonElement Raw)
+    : SdkEvent("hook_program_status", Raw);
+
 public sealed record UnknownEvent(string EventType, JsonElement Raw) : SdkEvent(EventType, Raw);
 
 internal static class SdkEventParser
@@ -267,6 +276,14 @@ internal static class SdkEventParser
 
         SdkEvent packet = type switch
         {
+            "update_available" when HasString(raw, "currentVersion") && HasString(raw, "latestVersion")
+                && HasString(raw, "channel") && HasString(raw, "updateCommand")
+                => new UpdateAvailableEvent(GetString(raw, "currentVersion")!, GetString(raw, "latestVersion")!,
+                    GetString(raw, "channel")!, GetString(raw, "updateCommand")!, GetString(raw, "releaseUrl"), raw),
+            "skill_attachment" when HasTimestamp(raw) && raw.TryGetProperty("receipt", out var receipt)
+                && receipt.ValueKind == JsonValueKind.Object => new SkillAttachmentEvent(receipt, raw),
+            "hook_program_status" when HasTimestamp(raw) && HasString(raw, "state")
+                => new ProgramStatusEvent(GetString(raw, "state")!, raw),
             "step_end" => (SdkEvent?)StepControl.Parse(raw) ?? new UnknownEvent(method, raw),
             "agent_start" => new AgentStartEvent(raw),
             "agent_end" => new AgentEndEvent(raw),
@@ -489,6 +506,8 @@ internal static class SdkEventParser
             "autohand.changesBatchStart" => "changes_batch_start",
             "autohand.changesBatchUpdate" => "changes_batch_update",
             "autohand.changesBatchEnd" => "changes_batch_end",
+            "autohand.updateAvailable" => "update_available",
+            "autohand.skillAttachment" => "skill_attachment",
             "autohand.hook.programStatus" => "hook_program_status",
             "autohand.hook.rateLimit" => "hook_rate_limit",
             "autohand.hook.computerUseStart" => "hook_computer_use_start",
