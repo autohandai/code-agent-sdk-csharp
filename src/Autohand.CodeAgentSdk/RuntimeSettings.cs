@@ -86,12 +86,18 @@ internal static class RuntimeSettings
     private static void ValidateKeys(JsonNode? node, int depth = 0)
     {
         if (depth > 256) throw new AutohandSdkException("Run settings exceed the maximum nesting depth.");
-        if (node is JsonObject obj) foreach (var pair in obj)
+        if (node is JsonObject obj)
+        {
+            foreach (var pair in obj)
             {
                 if (pair.Key is "__proto__" or "prototype" or "constructor") throw new AutohandSdkException("Run settings contain an unsafe setting path.");
                 ValidateKeys(pair.Value, depth + 1);
             }
-        else if (node is JsonArray array) foreach (var value in array) ValidateKeys(value, depth + 1);
+        }
+        else if (node is JsonArray array)
+        {
+            foreach (var value in array) ValidateKeys(value, depth + 1);
+        }
     }
     private static void Merge(JsonObject target, JsonObject source)
     {
