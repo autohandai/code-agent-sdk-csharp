@@ -9,16 +9,16 @@ public sealed class WireNotificationTests
     [Fact]
     public void EphemeralModeIsExplicit()
     {
-        Assert.DoesNotContain("--ephemeral",new Transport(new AutohandOptions()).BuildArguments());
-        Assert.Contains("--ephemeral",new Transport(new AutohandOptions {Ephemeral=true}).BuildArguments());
+        Assert.DoesNotContain("--ephemeral", new Transport(new AutohandOptions()).BuildArguments());
+        Assert.Contains("--ephemeral", new Transport(new AutohandOptions { Ephemeral = true }).BuildArguments());
     }
 
     [Fact]
     public async Task RejectsObsoleteOptionsBeforeLaunching()
     {
-        await using var transport=new Transport(new AutohandOptions {CliPath="/does-not-exist",AutoSaveInterval=30});
-        var error=await Assert.ThrowsAsync<AutohandSdkException>(()=>transport.StartAsync());
-        Assert.Contains("unsupported by the current CLI",error.Message);
+        await using var transport = new Transport(new AutohandOptions { CliPath = "/does-not-exist", AutoSaveInterval = 30 });
+        var error = await Assert.ThrowsAsync<AutohandSdkException>(() => transport.StartAsync());
+        Assert.Contains("unsupported by the current CLI", error.Message);
     }
 
     [Theory]

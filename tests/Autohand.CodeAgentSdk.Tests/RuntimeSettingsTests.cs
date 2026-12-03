@@ -15,11 +15,19 @@ public sealed class RuntimeSettingsTests
     [Fact]
     public void ForwardsRunControlsAsSeparateArguments()
     {
-        var options = new AutohandOptions {
-            NoDaemon = true, SyncSettings = false, SearchEngine = "brave", MaxRequests = 4, MaxDurationSeconds = 60,
-            Profile = "review", SettingOverrides = ["ui.theme=aurora"], AllowedTools = ["read_file", "run_command(git:*)"], DisallowedTools = ["delete_path"]
+        var options = new AutohandOptions
+        {
+            NoDaemon = true,
+            SyncSettings = false,
+            SearchEngine = "brave",
+            MaxRequests = 4,
+            MaxDurationSeconds = 60,
+            Profile = "review",
+            SettingOverrides = ["ui.theme=aurora"],
+            AllowedTools = ["read_file", "run_command(git:*)"],
+            DisallowedTools = ["delete_path"]
         };
-        Assert.Equal(new[] {"--mode", "rpc", "--no-daemon", "--sync-settings", "false", "--search-engine", "brave", "--max-requests", "4", "--max-duration", "60", "--profile", "review", "--set", "ui.theme=aurora", "--allowed-tools", "read_file", "--allowed-tools", "run_command(git:*)", "--disallowed-tools", "delete_path"}, new Transport(options).BuildArguments());
+        Assert.Equal(new[] { "--mode", "rpc", "--no-daemon", "--sync-settings", "false", "--search-engine", "brave", "--max-requests", "4", "--max-duration", "60", "--profile", "review", "--set", "ui.theme=aurora", "--allowed-tools", "read_file", "--allowed-tools", "run_command(git:*)", "--disallowed-tools", "delete_path" }, new Transport(options).BuildArguments());
     }
     [Theory]
     [InlineData("anthropic", "apiKey", "baseUrl", null, null)]
@@ -57,9 +65,9 @@ public sealed class RuntimeSettingsTests
     [Fact]
     public void TranslatesCurrentSessionStartupArguments()
     {
-        Assert.Equal(new[] {"--mode","rpc","--sdk-session-reference","saved"}, new Transport(new() { SessionId="saved", PersistSession=true }).BuildArguments());
-        Assert.Equal(new[] {"--mode","rpc","--sdk-resume-last"}, new Transport(new() { ContinueSession=true }).BuildArguments());
-        Assert.Equal(new[] {"--mode","rpc","--fork","saved"}, new Transport(new() { ForkSession="saved",SessionId="saved" }).BuildArguments());
+        Assert.Equal(new[] { "--mode", "rpc", "--sdk-session-reference", "saved" }, new Transport(new() { SessionId = "saved", PersistSession = true }).BuildArguments());
+        Assert.Equal(new[] { "--mode", "rpc", "--sdk-resume-last" }, new Transport(new() { ContinueSession = true }).BuildArguments());
+        Assert.Equal(new[] { "--mode", "rpc", "--fork", "saved" }, new Transport(new() { ForkSession = "saved", SessionId = "saved" }).BuildArguments());
     }
 
 }
